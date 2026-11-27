@@ -2,153 +2,481 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Medhaniye Kahsay — Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <meta name="description" content="Medhaniye Kahsay is a frontend developer building thoughtful, responsive web experiences with React, Next.js, and Vue." />
+  <meta property="og:title" content="Medhaniye Kahsay — Frontend Developer" />
+  <meta property="og:description" content="Selected work in frontend development, including Sheqlee, Digital Receipt Management, and Digital Merkato." />
+  <meta property="og:type" content="website" />
+  <title>Medhaniye Kahsay — Frontend Developer</title>
   <style>
-  :root {
-    --accent: #2563eb;
-    --bg: white;
-    --card: #e5e7eb; /* light gray */
-    color: black;
-    font-family: 'Times New Roman', Times, serif;
-  }
+    :root {
+      color-scheme: light;
+      --ink: #17241f;
+      --muted: #65736b;
+      --paper: #f7f8f5;
+      --surface: #fff;
+      --line: #e3e8e2;
+      --green: #2f7258;
+      --green-dark: #21543f;
+      --green-soft: #e8f1eb;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
-  * { box-sizing: border-box }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: black;
-    font-family: 'Times New Roman', Times, serif;
-  }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #78ad8d; outline-offset: 4px; }
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 5;
+      padding: 8px 14px;
+      background: var(--ink);
+      color: white;
+      border-radius: 6px;
+    }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { padding: 22px 0; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      color: var(--ink);
+      font-weight: 750;
+      letter-spacing: -.04em;
+      text-decoration: none;
+      font-size: 18px;
+    }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+    .nav-links a:hover { color: var(--green-dark); }
+    .nav-links .nav-contact {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr);
+      align-items: center;
+      gap: clamp(36px, 8vw, 100px);
+      padding: clamp(68px, 11vw, 126px) 0 112px;
+    }
+    .eyebrow, .project-type, .section-kicker {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 9px; }
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      content: "";
+      border-radius: 50%;
+      background: #5da77c;
+      box-shadow: 0 0 0 4px var(--green-soft);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin: 20px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(48px, 7vw, 78px);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: 1.04;
+    }
+    h1 span { color: var(--green); }
+    .hero-copy {
+      max-width: 615px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-secondary { border-color: var(--line); background: var(--surface); }
+    .button-secondary:hover { border-color: #b7c8bb; }
+    .portrait-card {
+      position: relative;
+      justify-self: center;
+      width: min(100%, 300px);
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 22px 60px rgba(32, 54, 42, .08);
+      transform: rotate(2deg);
+    }
+    .portrait-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: center 36%;
+    }
+    .portrait-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 3px 1px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .portrait-caption span:last-child { color: var(--muted); font-weight: 500; }
+    .section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .section-kicker { margin-bottom: 9px; }
+    h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+    .section-note { max-width: 360px; margin-bottom: 3px; color: var(--muted); font-size: 14px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 310px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #c4d5c8;
+      box-shadow: 0 14px 32px rgba(32, 54, 42, .07);
+    }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .project-number { color: #a0aaa2; font-family: var(--serif); font-size: 15px; }
+    .project-card h3 {
+      margin: 27px 0 10px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+    .project-card > p { margin-bottom: 20px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-bottom: 22px; }
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #f0f3ef;
+      color: #4d5e53;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(36px, 8vw, 100px); }
+    .about-copy { max-width: 590px; color: var(--muted); }
+    .about-copy p { margin: 18px 0 0; }
+    .skills-panel {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .skills-panel h3 { margin-bottom: 16px; font-size: 14px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #4d5e53;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .education {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .education h3 { margin: 7px 0 4px; font-size: 15px; }
+    .education p { margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-section { padding: 26px 0 82px; }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: clamp(26px, 5vw, 48px);
+      border-radius: 14px;
+      background: #eaf1eb;
+    }
+    .contact-card h2 { max-width: 540px; font-size: clamp(30px, 4vw, 43px); }
+    .contact-card p { margin: 12px 0 0; color: #596c60; font-size: 14px; }
+    .contact-links { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 10px; }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 21px 0 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .site-footer p { margin: 0; }
+    .site-footer a { color: var(--green-dark); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
 
-  .container { max-width: 1000px; margin: 48px auto; padding: 24px }
-  header { display: flex; align-items: center; gap: 20px }
-  .avatar { width: 96px; height: 96px; border-radius: 12px; flex: 0 0 96px }
-  h1 { margin: 0; font-size: 30px; color: black }
-  p.lead { margin: 6px 0 18px; color: black;font-size: 20px }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px }
-  .card {
-    background: var(--card);
-    padding: 16px;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
-    color: black;
-    font-size: 18px;
-  }
-  .btn {
-    display: inline-block;
-    padding: 8px 12px;
-    border-radius: 8px;
-    text-decoration: none;
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    color: black;
-    background: #f3f4f6;
-  }
-  .btn:hover {
-    background: #d1d5db;
-  }
-  footer { margin-top: 28px; color: black }
-  @media (max-width:520px){ header { flex-direction: column; align-items: flex-start } }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr minmax(180px, .62fr); gap: 30px; padding: 76px 0 82px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .section { padding: 62px 0; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 36px, 1080px); }
+      .site-header { padding: 17px 0; }
+      .nav { align-items: flex-start; }
+      .nav-links { justify-content: flex-end; gap: 14px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links .nav-contact { padding: 6px 10px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 66px 0 70px; }
+      h1 { font-size: clamp(48px, 14vw, 68px); }
+      .portrait-card { width: min(72%, 250px); justify-self: start; margin-left: 8px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .contact-card { align-items: flex-start; flex-direction: column; }
+      .site-footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <img class="avatar" src="M.png" alt="Medhaniye Kahsay" />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Medhaniye Kahsay home">MK<span>.</span></a>
+      <div class="nav-links">
+        <a href="#work">Selected work</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Get in touch</a>
+      </div>
+    </nav>
+  </header>
 
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="intro-title">
       <div>
-        <h1>Medhaniye Kahsay</h1>
-        <p class="lead">
-          Graduate of Computer Science & Engineering, Mekelle University — Mekelle Institute of Technology (2025).  
-          Frontend Developer specializing in React (Next.js) and Vue.
+        <div class="eyebrow">Frontend developer · Mekelle, Ethiopia</div>
+        <h1 id="intro-title">Thoughtful digital experiences, <span>built for people.</span></h1>
+        <p class="hero-copy">
+          I’m Medhaniye, a frontend developer and Computer Science &amp; Engineering graduate.
+          I build responsive web experiences with React, Next.js, and Vue, bringing a designer’s
+          eye to clear, usable interfaces.
         </p>
-        <a class="btn" href="#projects">See projects</a>
-        <a class="btn" href="#contact" style="margin-left:8px">Contact</a>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="mailto:medhaniye27@gmail.com">Let’s talk</a>
+        </div>
       </div>
-    </header>
-
-    <section id="projects" style="margin-top:28px">
-      <h2 style="color:var(--accent)">Selected Projects</h2>
-      <div class="grid" style="margin-top:12px">
-
-        <article class="card">
-          <h3>Digital Merkato</h3>
-          <p> website for digital merkato technology PLC.</p>
-          <p><strong>Tech:</strong> Next.js · Tailwind</p>
-          <a class="btn" href="https://github.com/medhaniye200/digital-merkato-frontend" target="_blank">Source</a>
-        </article>
-
-        <article class="card">
-          <h3>Digital Receipt Management</h3>
-          <p>A web app to manage and store digital receipts efficiently.</p>
-          <p><strong>Tech:</strong> React · Node.js</p>
-          <a class="btn" href="https://github.com/medhaniye200/custom-receipt-managment" target="_blank">Source</a>
-        </article>
-
-        <article class="card">
-          <h3>Tigray Online Touring System</h3>
-          <p>Mini project built to showcase tourism opportunities in Tigray.</p>
-          <p><strong>Tech:</strong> Vue.js · Firebase</p>
-          <a class="btn" href="https://github.com/medhaniye200/online_touring_system_frontend" target="_blank">Source</a>
-        </article>
-
-        <article class="card">
-          <h3>Link Merkato</h3>
-          <p>A web app providing market links and resources.</p>
-          <p><strong>Tech:</strong> React · Express</p>
-          <a class="btn" href="https://github.com/medhaniye200/ethio-hisab-receipt-management" target="_blank">Source</a>
-        </article>
-
-        <article class="card">
-          <h3>Sheqlee</h3>
-          <p>Online job seeking platform for Ethiopians developed during my internship program.</p>
-          <p><strong>Tech:</strong> React.js · Tailwind · module.css</p>
-          <a class="btn" href="https://github.com/medhaniye200/sheqlee" target="_blank">Source</a>
-        </article>
-
-        <article class="card">
-          <h3></h3>
-          <p>This page is designed to showcase my skills and projects.</p>
-          <p><strong>Tech:</strong> </p>
-          <a class="btn" href="https://github.com/medhaniye200" target="_blank">Source</a>
-        </article>
-
+      <div class="portrait-card">
+        <img src="M.png" alt="Portrait of Medhaniye Kahsay" width="400" height="400" />
+        <div class="portrait-caption">
+          <span>Medhaniye Kahsay</span>
+          <span>Developer &amp; designer</span>
+        </div>
       </div>
     </section>
 
-    <section style="margin-top:28px; line-height:1.6">
-      <h2 style="color:var(--accent)">About</h2>
-      <div class="card" style="margin-top:12px">
-        <p>
-          I am a Frontend Developer passionate about building fast, user-friendly, and accessible web applications.
-           Skilled in React (Next.js) and Vue, with hands-on experience developing real-world applications for companies and internship programs. I care deeply about performance, maintainability, and creating intuitive user experiences.
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Selected work</p>
+            <h2 id="work-title">Projects with purpose.</h2>
+          </div>
+          <p class="section-note">A selection spanning internship experience, my final-year project, and company website work.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Internship project</span>
+              <span class="project-number">01</span>
+            </div>
+            <h3>Sheqlee</h3>
+            <p>A job-platform project developed during my internship, focused on job listings and applicant workflows through a clear, responsive interface.</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">React</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">CSS</span>
+            </div>
+            <a class="project-link" href="https://github.com/medhaniye200/sheqlee" target="_blank" rel="noopener noreferrer">
+              View on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </article>
 
-In addition to coding,
- I am also a Graphic Designer, experienced in crafting visually appealing designs,
-  brand assets.
- My design background helps me bridge the gap between functionality and aesthetics, ensuring that the products I build are not only powerful but also visually engaging.
-        </p>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Final-year project</span>
+              <span class="project-number">02</span>
+            </div>
+            <h3>Digital Receipt Management</h3>
+            <p>A web application for digital receipt management, designed to make handling receipt records more organized and accessible.</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">React</span>
+            </div>
+            <a class="project-link" href="https://github.com/medhaniye200/custom-receipt-managment" target="_blank" rel="noopener noreferrer">
+              View on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Company website</span>
+              <span class="project-number">03</span>
+            </div>
+            <h3>Digital Merkato</h3>
+            <p>A company website for an Ethiopian technology business, bringing its services, projects, team, and contact experience together.</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">Next.js</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">REST APIs</span>
+            </div>
+            <a class="project-link" href="https://github.com/medhaniye200/digital-merkato-frontend" target="_blank" rel="noopener noreferrer">
+              View on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="contact" style="margin-top:28px">
-      <h2 style="color:var(--accent)">Contact</h2>
-      <div class="card" style="margin-top:12px">
-        <p>Email: <a href="mailto:medhaniye27@gmail.com">medhaniye27@gmail.com</a></p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/medhaniye-kahsay-20aaa9187/">linkedin.com/in/medhaniye-kahsay</a></p>
-        <p>GitHub: <a href="https://github.com/medhaniye200">github.com/medhaniye200</a></p>
-        <p>phone: +2519 19 04 39 67</p>
-
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-copy">
+          <p class="section-kicker">A little about me</p>
+          <h2 id="about-title">Design-minded. Detail-driven.</h2>
+          <p>
+            I’m a Computer Science &amp; Engineering graduate of Mekelle University’s Mekelle
+            Institute of Technology (2025). I enjoy turning ideas into straightforward,
+            accessible interfaces and collaborating to make products easier to use.
+          </p>
+          <p>
+            Alongside frontend development, I work in graphic design. That mix helps me think
+            about both how a product works and how it feels to use.
+          </p>
+          <div class="education">
+            <p class="section-kicker">Education</p>
+            <h3>B.Sc. Computer Science &amp; Engineering</h3>
+            <p>Mekelle Institute of Technology, Mekelle University · 2025</p>
+          </div>
+        </div>
+        <aside class="skills-panel" aria-label="Skills and tools">
+          <h3>Tools I work with</h3>
+          <div class="skill-list">
+            <span class="skill">React</span>
+            <span class="skill">Next.js</span>
+            <span class="skill">Vue.js</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">TypeScript</span>
+            <span class="skill">HTML &amp; CSS</span>
+            <span class="skill">Tailwind CSS</span>
+            <span class="skill">Graphic design</span>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <footer>
-      <p>© <span id="year"></span> Medhaniye Kahsay — Built with ❤️</p>
-    </footer>
-  </div>
+    <section class="contact-section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <div>
+          <p class="section-kicker">Have a role in mind?</p>
+          <h2 id="contact-title">Let’s build something useful.</h2>
+          <p>I’m interested in frontend opportunities and thoughtful product teams.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button button-primary" href="mailto:medhaniye27@gmail.com">Email me <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/medhaniye-kahsay-20aaa9187/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <footer class="site-footer wrap">
+    <p>© <span id="year"></span> Medhaniye Kahsay</p>
+    <p><a href="https://github.com/medhaniye200" target="_blank" rel="noopener noreferrer">GitHub</a> · Built with care</p>
+  </footer>
   <script>
-    document.getElementById('year').textContent=new Date().getFullYear()
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
