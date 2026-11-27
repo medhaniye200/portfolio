@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f7f8f5" />
-  <meta name="description" content="Medhaniye Kahsay is a frontend developer building thoughtful, responsive web experiences with React, Next.js, and Vue." />
-  <meta property="og:title" content="Medhaniye Kahsay — Frontend Developer" />
-  <meta property="og:description" content="Selected work in frontend development, including Sheqlee, Digital Receipt Management, and Digital Merkato." />
+  <meta name="description" content="Medhaniye Kahsay is a full-stack developer building practical web applications with React, Next.js, Vue, Node.js, and REST APIs." />
+  <meta property="og:title" content="Medhaniye Kahsay — Full-stack Developer" />
+  <meta property="og:description" content="Full-stack developer and Computer Science & Engineering graduate. Explore work in job platforms, digital receipts, business websites, and tourism." />
   <meta property="og:type" content="website" />
-  <title>Medhaniye Kahsay — Frontend Developer</title>
+  <title>Medhaniye Kahsay — Full-stack Developer</title>
   <style>
     :root {
       color-scheme: light;
@@ -188,7 +188,7 @@
       line-height: 1.15;
     }
     .section-note { max-width: 360px; margin-bottom: 3px; color: var(--muted); font-size: 14px; }
-    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
     .project-card {
       display: flex;
       flex-direction: column;
@@ -234,6 +234,7 @@
       font-weight: 700;
       text-decoration: none;
     }
+    .project-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
     .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(36px, 8vw, 100px); }
     .about-copy { max-width: 590px; color: var(--muted); }
@@ -261,6 +262,22 @@
     }
     .education h3 { margin: 7px 0 4px; font-size: 15px; }
     .education p { margin: 0; color: var(--muted); font-size: 13px; }
+    .journey-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+    .journey-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .journey-card .section-kicker { margin-bottom: 12px; }
+    .journey-card h3 {
+      margin-bottom: 9px;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    .journey-card p:last-child { margin-bottom: 0; color: var(--muted); font-size: 13px; }
     .contact-section { padding: 26px 0 82px; }
     .contact-card {
       display: flex;
@@ -292,6 +309,7 @@
       .project-grid { grid-template-columns: 1fr; }
       .project-card { min-height: 0; }
       .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .journey-grid { grid-template-columns: 1fr; }
       .section { padding: 62px 0; }
     }
     @media (max-width: 560px) {
@@ -327,6 +345,7 @@
       <div class="nav-links">
         <a href="#work">Selected work</a>
         <a href="#about">About</a>
+        <a href="#journey">Journey</a>
         <a class="nav-contact" href="#contact">Get in touch</a>
       </div>
     </nav>
@@ -335,12 +354,12 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="intro-title">
       <div>
-        <div class="eyebrow">Frontend developer · Mekelle, Ethiopia</div>
-        <h1 id="intro-title">Thoughtful digital experiences, <span>built for people.</span></h1>
+        <div class="eyebrow">Full-stack developer · Mekelle, Ethiopia</div>
+        <h1 id="intro-title">I build useful software, <span>from interface to API.</span></h1>
         <p class="hero-copy">
-          I’m Medhaniye, a frontend developer and Computer Science &amp; Engineering graduate.
-          I build responsive web experiences with React, Next.js, and Vue, bringing a designer’s
-          eye to clear, usable interfaces.
+          I’m Medhaniye, a Computer Science &amp; Engineering graduate who builds complete web
+          experiences—from responsive interfaces to backend services and API integrations.
+          I enjoy making practical products that feel clear and work reliably.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
@@ -363,7 +382,7 @@
             <p class="section-kicker">Selected work</p>
             <h2 id="work-title">Projects with purpose.</h2>
           </div>
-          <p class="section-note">A selection spanning internship experience, my final-year project, and company website work.</p>
+          <p class="section-note">From my internship and final-year project to full-stack applications and business tools.</p>
         </div>
         <div class="project-grid">
           <article class="project-card">
@@ -372,11 +391,12 @@
               <span class="project-number">01</span>
             </div>
             <h3>Sheqlee</h3>
-            <p>A job-platform project developed during my internship, focused on job listings and applicant workflows through a clear, responsive interface.</p>
+            <p>My internship project: a job platform and management dashboard for organizing listings, applicants, and related content. This portfolio highlights my frontend contribution.</p>
             <div class="tags" aria-label="Technologies">
               <span class="tag">React</span>
               <span class="tag">JavaScript</span>
               <span class="tag">CSS</span>
+              <span class="tag">Responsive UI</span>
             </div>
             <a class="project-link" href="https://github.com/medhaniye200/sheqlee" target="_blank" rel="noopener noreferrer">
               View on GitHub <span aria-hidden="true">↗</span>
@@ -389,11 +409,12 @@
               <span class="project-number">02</span>
             </div>
             <h3>Digital Receipt Management</h3>
-            <p>A web application for digital receipt management, designed to make handling receipt records more organized and accessible.</p>
+            <p>My final-year project: a digital receipt management application focused on making business records easier to organize and access.</p>
             <div class="tags" aria-label="Technologies">
               <span class="tag">Next.js</span>
               <span class="tag">TypeScript</span>
               <span class="tag">React</span>
+              <span class="tag">API integration</span>
             </div>
             <a class="project-link" href="https://github.com/medhaniye200/custom-receipt-managment" target="_blank" rel="noopener noreferrer">
               View on GitHub <span aria-hidden="true">↗</span>
@@ -406,7 +427,7 @@
               <span class="project-number">03</span>
             </div>
             <h3>Digital Merkato</h3>
-            <p>A company website for an Ethiopian technology business, bringing its services, projects, team, and contact experience together.</p>
+            <p>A website for an Ethiopian technology company, connecting its services, projects, and team content with API-powered sections.</p>
             <div class="tags" aria-label="Technologies">
               <span class="tag">Next.js</span>
               <span class="tag">TypeScript</span>
@@ -416,6 +437,29 @@
               View on GitHub <span aria-hidden="true">↗</span>
             </a>
           </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Full-stack project</span>
+              <span class="project-number">04</span>
+            </div>
+            <h3>Tigray Online Touring System</h3>
+            <p>A tourism discovery project that brings together a Vue.js frontend and a Node.js/Express backend to present places and travel information.</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">Vue.js</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">MongoDB</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/medhaniye200/online_touring_system_frontend" target="_blank" rel="noopener noreferrer">
+                Frontend <span aria-hidden="true">↗</span>
+              </a>
+              <a class="project-link" href="https://github.com/medhaniye200/online_touring_system_backend" target="_blank" rel="noopener noreferrer">
+                Backend <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -424,15 +468,17 @@
       <div class="wrap about-grid">
         <div class="about-copy">
           <p class="section-kicker">A little about me</p>
-          <h2 id="about-title">Design-minded. Detail-driven.</h2>
+          <h2 id="about-title">I work across the stack.</h2>
           <p>
             I’m a Computer Science &amp; Engineering graduate of Mekelle University’s Mekelle
-            Institute of Technology (2025). I enjoy turning ideas into straightforward,
-            accessible interfaces and collaborating to make products easier to use.
+            Institute of Technology (2025). I build user-facing applications and the services
+            behind them, working across frontend development, backend APIs, and data-driven
+            features.
           </p>
           <p>
-            Alongside frontend development, I work in graphic design. That mix helps me think
-            about both how a product works and how it feels to use.
+            My experience ranges from internship and academic projects to company-facing
+            products. I also have a background in graphic design, which helps me bring visual
+            care and usability into the software I build.
           </p>
           <div class="education">
             <p class="section-kicker">Education</p>
@@ -441,18 +487,53 @@
           </div>
         </div>
         <aside class="skills-panel" aria-label="Skills and tools">
-          <h3>Tools I work with</h3>
+          <h3>Technologies &amp; strengths</h3>
           <div class="skill-list">
+            <span class="skill">HTML &amp; CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">TypeScript</span>
             <span class="skill">React</span>
             <span class="skill">Next.js</span>
             <span class="skill">Vue.js</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">TypeScript</span>
-            <span class="skill">HTML &amp; CSS</span>
             <span class="skill">Tailwind CSS</span>
+            <span class="skill">Node.js</span>
+            <span class="skill">Express</span>
+            <span class="skill">REST APIs</span>
+            <span class="skill">MongoDB</span>
+            <span class="skill">MySQL</span>
+            <span class="skill">Python</span>
             <span class="skill">Graphic design</span>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">My journey</p>
+            <h2 id="journey-title">Learning by building.</h2>
+          </div>
+          <p class="section-note">A growing path from hands-on internship work to full-stack product development.</p>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-card">
+            <p class="section-kicker">Internship</p>
+            <h3>Built for real workflows</h3>
+            <p>Worked on Sheqlee, a job-platform project, and developed practical experience shaping product interfaces and management workflows.</p>
+          </article>
+          <article class="journey-card">
+            <p class="section-kicker">University · 2025</p>
+            <h3>Computer Science &amp; Engineering</h3>
+            <p>Graduated from Mekelle University’s Mekelle Institute of Technology and developed a digital receipt management project for my final year.</p>
+          </article>
+          <article class="journey-card">
+            <p class="section-kicker">Today</p>
+            <h3>Full-stack development</h3>
+            <p>Building across frontend and backend, with current interests in business systems, ERP workflows, and applied language technology.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -461,7 +542,7 @@
         <div>
           <p class="section-kicker">Have a role in mind?</p>
           <h2 id="contact-title">Let’s build something useful.</h2>
-          <p>I’m interested in frontend opportunities and thoughtful product teams.</p>
+          <p>I’m open to full-stack developer opportunities and teams building useful products.</p>
         </div>
         <div class="contact-links">
           <a class="button button-primary" href="mailto:medhaniye27@gmail.com">Email me <span aria-hidden="true">→</span></a>
