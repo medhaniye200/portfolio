@@ -19,7 +19,6 @@
       --line: #e3e8e2;
       --green: #2f7258;
       --green-dark: #21543f;
-      --green-soft: #e8f1eb;
       --serif: Georgia, "Times New Roman", serif;
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
@@ -89,19 +88,10 @@
     }
     .eyebrow, .project-type, .section-kicker {
       color: var(--green);
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 750;
       letter-spacing: .14em;
       text-transform: uppercase;
-    }
-    .eyebrow { display: flex; align-items: center; gap: 9px; }
-    .eyebrow::before {
-      width: 8px;
-      height: 8px;
-      content: "";
-      border-radius: 50%;
-      background: #5da77c;
-      box-shadow: 0 0 0 4px var(--green-soft);
     }
     h1, h2, h3, p { margin-top: 0; }
     h1 {
@@ -155,6 +145,7 @@
     .portrait-card img {
       display: block;
       width: 100%;
+      height: auto;
       aspect-ratio: 1;
       border-radius: 12px;
       object-fit: cover;
@@ -204,8 +195,6 @@
       border-color: #c4d5c8;
       box-shadow: 0 14px 32px rgba(32, 54, 42, .07);
     }
-    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .project-number { color: #a0aaa2; font-family: var(--serif); font-size: 15px; }
     .project-card h3 {
       margin: 27px 0 10px;
       font-family: var(--serif);
@@ -214,14 +203,14 @@
       letter-spacing: -.035em;
       line-height: 1.2;
     }
-    .project-card > p { margin-bottom: 20px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .project-card > p { margin-bottom: 20px; color: var(--muted); font-size: 16px; line-height: 1.75; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-bottom: 22px; }
     .tag {
       padding: 4px 9px;
       border-radius: 999px;
       background: #f0f3ef;
       color: #4d5e53;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 600;
     }
     .project-link {
@@ -316,10 +305,8 @@
       .wrap { width: min(100% - 36px, 1080px); }
       .site-header { padding: 17px 0; }
       .nav { align-items: flex-start; }
-      .nav-links { justify-content: flex-end; gap: 14px; }
-      .nav-links a { font-size: 12px; }
+      .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 8px 14px; }
       .nav-links .nav-contact { padding: 6px 10px; }
-      .nav-links a:nth-child(2) { display: none; }
       .hero { grid-template-columns: 1fr; gap: 35px; padding: 66px 0 70px; }
       h1 { font-size: clamp(48px, 14vw, 68px); }
       .portrait-card { width: min(72%, 250px); justify-self: start; margin-left: 8px; }
@@ -354,15 +341,14 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="intro-title">
       <div>
-        <div class="eyebrow">Full-stack developer · Mekelle, Ethiopia</div>
-        <h1 id="intro-title">I build useful software, <span>from interface to API.</span></h1>
+        <div class="eyebrow">Mekelle, Ethiopia</div>
+        <h1 id="intro-title">Medhaniye <span>Kahsay</span></h1>
         <p class="hero-copy">
-          I’m Medhaniye, a Computer Science &amp; Engineering graduate who builds complete web
-          experiences—from responsive interfaces to backend services and API integrations.
-          I enjoy making practical products that feel clear and work reliably.
+          I'm a full-stack developer with a frontend background in React, Next.js, and Vue.
+          I build responsive interfaces and the Node.js services and APIs behind them.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="#work">Explore my work</a>
           <a class="button button-secondary" href="mailto:medhaniye27@gmail.com">Let’s talk</a>
         </div>
       </div>
@@ -370,7 +356,7 @@
         <img src="M.png" alt="Portrait of Medhaniye Kahsay" width="400" height="400" />
         <div class="portrait-caption">
           <span>Medhaniye Kahsay</span>
-          <span>Developer &amp; designer</span>
+          <span>Full-stack developer</span>
         </div>
       </div>
     </section>
@@ -379,17 +365,13 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="section-kicker">Selected work</p>
-            <h2 id="work-title">Projects with purpose.</h2>
+            <h2 id="work-title">Selected projects</h2>
           </div>
           <p class="section-note">From my internship and final-year OCR project to full-stack applications built with Digital Merkato.</p>
         </div>
-        <div class="project-grid">
+        <div class="project-grid" id="projects">
           <article class="project-card">
-            <div class="project-top">
-              <span class="project-type">Internship project</span>
-              <span class="project-number">01</span>
-            </div>
+            <span class="project-type">Internship project</span>
             <h3>Sheqlee</h3>
             <p>My internship project: a job platform and management dashboard for organizing listings, applicants, and related content. This portfolio highlights my frontend contribution.</p>
             <div class="tags" aria-label="Technologies">
@@ -400,19 +382,16 @@
             </div>
             <div class="project-links">
               <a class="project-link" href="https://github.com/medhaniye200/sheqlee" target="_blank" rel="noopener noreferrer">
-                GitHub source <span aria-hidden="true">↗</span>
+                GitHub source
               </a>
               <a class="project-link" href="https://sheqlee-ultj.onrender.com/" target="_blank" rel="noopener noreferrer">
-                Live demo <span aria-hidden="true">↗</span>
+                Live demo
               </a>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="project-top">
-              <span class="project-type">Final-year project</span>
-              <span class="project-number">02</span>
-            </div>
+            <span class="project-type">Final-year project</span>
             <h3>Tigrigna Handwritten OCR</h3>
             <p>My final-year project explores recognizing handwritten Tigrigna text, making local-language documents easier to digitize and work with.</p>
             <div class="tags" aria-label="Technologies">
@@ -422,15 +401,12 @@
               <span class="tag">Tigrigna</span>
             </div>
             <a class="project-link" href="https://tigrigna-handwritten-ocr.onrender.com/" target="_blank" rel="noopener noreferrer">
-              Try the Render demo <span aria-hidden="true">↗</span>
+              Try the Render demo
             </a>
           </article>
 
           <article class="project-card">
-            <div class="project-top">
-              <span class="project-type">Digital Merkato · ERP system</span>
-              <span class="project-number">03</span>
-            </div>
+            <span class="project-type">Digital Merkato · ERP system</span>
             <h3>Ethio-Hisab ERP</h3>
             <p>A localized ERP system for Ethiopian businesses, bringing accounting, tax reporting, fiscal-calendar workflows, source documents, and management reporting into one platform.</p>
             <div class="tags" aria-label="Technologies">
@@ -439,15 +415,12 @@
               <span class="tag">Ethiopian business</span>
             </div>
             <a class="project-link" href="https://digitalmerkato.com.et/#products" target="_blank" rel="noopener noreferrer">
-              Explore Digital Merkato <span aria-hidden="true">↗</span>
+              Explore Digital Merkato
             </a>
           </article>
 
           <article class="project-card">
-            <div class="project-top">
-              <span class="project-type">Digital Merkato · Document platform</span>
-              <span class="project-number">04</span>
-            </div>
+            <span class="project-type">Digital Merkato · Document platform</span>
             <h3>Document &amp; OCR</h3>
             <p>A document workflow for capturing invoices and receipts, extracting information with OCR, and keeping source files connected to transactions.</p>
             <div class="tags" aria-label="Technologies">
@@ -456,15 +429,12 @@
               <span class="tag">Full-stack product</span>
             </div>
             <a class="project-link" href="https://digitalmerkato.com.et/#products" target="_blank" rel="noopener noreferrer">
-              Explore Digital Merkato <span aria-hidden="true">↗</span>
+              Explore Digital Merkato
             </a>
           </article>
 
           <article class="project-card">
-            <div class="project-top">
-              <span class="project-type">Full-stack project</span>
-              <span class="project-number">05</span>
-            </div>
+            <span class="project-type">Full-stack project</span>
             <h3>Tigray Online Touring System</h3>
             <p>A tourism discovery project that brings together a Vue.js frontend and a Node.js/Express backend to present places and travel information.</p>
             <div class="tags" aria-label="Technologies">
@@ -475,12 +445,48 @@
             </div>
             <div class="project-links">
               <a class="project-link" href="https://github.com/medhaniye200/online_touring_system_frontend" target="_blank" rel="noopener noreferrer">
-                Frontend <span aria-hidden="true">↗</span>
+                Frontend
               </a>
               <a class="project-link" href="https://github.com/medhaniye200/online_touring_system_backend" target="_blank" rel="noopener noreferrer">
-                Backend <span aria-hidden="true">↗</span>
+                Backend
               </a>
             </div>
+          </article>
+
+          <article class="project-card">
+            <span class="project-type">Company website</span>
+            <h3>Digital Merkato Website</h3>
+            <p>A company website showcasing Digital Merkato Technology PLC and its products.</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">Next.js</span>
+              <span class="tag">Tailwind CSS</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/medhaniye200/digital-merkato-frontend">GitHub source</a>
+              <a class="project-link" href="https://digitalmerkato.com.et/">Company website</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <span class="project-type">Business application</span>
+            <h3>Digital Receipt Management</h3>
+            <p>A web application for storing and organizing digital receipts.</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+            </div>
+            <a class="project-link" href="https://github.com/medhaniye200/custom-receipt-managment">GitHub source</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-type">Market resources</span>
+            <h3>Link Merkato</h3>
+            <p>A web app for finding market links and resources.</p>
+            <div class="tags" aria-label="Technologies">
+              <span class="tag">React</span>
+              <span class="tag">Express</span>
+            </div>
+            <a class="project-link" href="https://github.com/medhaniye200/ethio-hisab-receipt-management">GitHub source</a>
           </article>
         </div>
       </div>
@@ -548,10 +554,10 @@
           <article class="journey-card">
             <p class="section-kicker">University · 2025</p>
             <h3>Computer Science &amp; Engineering</h3>
-            <p>            Graduated from Mekelle University’s Mekelle Institute of Technology and developed a handwritten Tigrigna OCR project for my final year.</p>
+            <p>Graduated from Mekelle University’s Mekelle Institute of Technology and developed a handwritten Tigrigna OCR project for my final year.</p>
           </article>
           <article class="journey-card">
-            <p class="section-kicker">Today · Digital Merkato</p>
+            <p class="section-kicker">Digital Merkato</p>
             <h3>Full-stack development</h3>
             <p>Building full-stack business applications, including Ethio-Hisab and Document &amp; OCR, and continuing to explore applied language technology.</p>
           </article>
@@ -567,8 +573,8 @@
           <p>I’m open to full-stack developer opportunities and teams building useful products.</p>
         </div>
         <div class="contact-links">
-          <a class="button button-primary" href="mailto:medhaniye27@gmail.com">Email me <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="https://www.linkedin.com/in/medhaniye-kahsay-20aaa9187/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="button button-primary" href="mailto:medhaniye27@gmail.com">Email me</a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/medhaniye-kahsay-20aaa9187/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -576,7 +582,7 @@
 
   <footer class="site-footer wrap">
     <p>© <span id="year"></span> Medhaniye Kahsay</p>
-    <p><a href="https://github.com/medhaniye200" target="_blank" rel="noopener noreferrer">GitHub</a> · Built with care</p>
+    <p><a href="https://github.com/medhaniye200" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/medhaniye200/portfolio">Portfolio source</a></p>
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
